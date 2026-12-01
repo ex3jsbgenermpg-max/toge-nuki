@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         トゲ抜き for X
 // @namespace    toge-nuki-x
-// @version      0.2.0
+// @version      0.3.0
 // @description  X（旧Twitter）で、根拠のない「他者への攻撃的な感想」だけをAI（Gemini）で判定して折りたたみます。根拠のある指摘や、自分についての弱音はそのまま表示します。
 // @homepageURL  https://github.com/ex3jsbgenermpg-max/toge-nuki
 // @updateURL    https://raw.githubusercontent.com/ex3jsbgenermpg-max/toge-nuki/main/toge-nuki-x.user.js
@@ -25,7 +25,7 @@
   // ---------------------------------------------------------------------------
   // 定数
   // ---------------------------------------------------------------------------
-  const VERSION = '0.2.0';
+  const VERSION = '0.3.0';
   const STUDIO_URL = 'https://aistudio.google.com/apikey';
   const RECENT_LIMIT = 30; // 誤判定報告用に覚えておく件数（メモリ内だけ）
   const PROMPT_VERSION = 'p1'; // 判定基準を変えたら上げる（古い判定記録を使わないため）
@@ -356,13 +356,23 @@
       .forEach(([k, v]) => cache.set(k, v));
   }
 
+  function flushCache() {
+    if (saveTimer) {
+      clearTimeout(saveTimer);
+      saveTimer = null;
+    }
+    while (cache.size > CACHE_LIMIT) cache.delete(cache.keys().next().value);
+    storeSet('cache', Object.fromEntries(cache));
+  }
+
   function saveCacheSoon() {
     if (saveTimer) return;
-    saveTimer = setTimeout(() => {
-      saveTimer = null;
-      while (cache.size > CACHE_LIMIT) cache.delete(cache.keys().next().value);
-      storeSet('cache', Object.fromEntries(cache));
-    }, 3000);
+    saveTimer = setTimeout(flushCache, 3000);
+  }
+
+  // ページを離れる・隠れるときは、待たずに保存する
+  function flushIfPending() {
+    if (saveTimer) flushCache();
   }
 
   // ---------------------------------------------------------------------------
@@ -931,6 +941,11 @@ html.tg-on article[data-testid="tweet"][data-tg-mark] {
     const $ = (id) => root.getElementById(id);
     ui = { host, root, $ };
 
+    // Chrome拡張版：ツールバーのボタンから設定画面を開けるようにする
+    window.addEventListener('toge:open-panel', () => {
+      if (ui) openPanel();
+    });
+
     // パネル内のキー入力がXのショートカットに拾われないようにする
     ['keydown', 'keyup', 'keypress'].forEach((t) => root.addEventListener(t, (e) => e.stopPropagation()));
 
@@ -1242,6 +1257,10 @@ html.tg-on article[data-testid="tweet"][data-tg-mark] {
     await loadCache();
     updateRootClasses();
     document.addEventListener('click', onDocumentClick, true);
+    window.addEventListener('pagehide', flushIfPending);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') flushIfPending();
+    });
     new MutationObserver(scheduleScan).observe(document.documentElement, { childList: true, subtree: true });
     setInterval(staleCheck, 2000);
     onReady(() => {

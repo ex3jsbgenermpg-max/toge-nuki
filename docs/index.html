@@ -156,6 +156,20 @@
   }
   .plain p { margin: 0 0 10px; font-size: 15px; }
   .plain ul { margin: 0 0 10px; padding-left: 20px; font-size: 15px; }
+  .jump { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 6px; }
+  .jump a {
+    flex: 1 1 auto; text-align: center; text-decoration: none; font-size: 14px; font-weight: 600;
+    color: var(--accent); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px;
+  }
+  .early {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; margin: 4px 0 10px;
+  }
+  .early summary { cursor: pointer; font-weight: 600; font-size: 15px; }
+  ol.mini { padding-left: 20px; margin: 10px 0 6px; font-size: 15px; }
+  ol.mini li { margin: 4px 0; }
+  ol.mini a { color: var(--accent); font-weight: 600; }
+  code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 13px; background: var(--soft); padding: 1px 5px; border-radius: 5px; }
+  .small { font-size: 13px; color: var(--sub); margin: 6px 0 0; }
   footer {
     margin-top: 40px;
     padding-top: 18px;
@@ -179,8 +193,13 @@
     <li>畳んだ投稿もタップで読めます<small>判定の理由も一緒に表示します。</small></li>
   </ul>
 
-  <h2>使い始めるまで（5分ほど）</h2>
-  <p class="need">iPhone か iPad の Safari で、このページを開いたまま進めてください。</p>
+  <nav class="jump">
+    <a href="#ios">iPhone・iPad で使う</a>
+    <a href="#pc">パソコン（Chrome・Edge）で使う</a>
+  </nav>
+
+  <h2 id="ios">iPhone・iPad（Safari）で使う</h2>
+  <p class="need">5分ほどで終わります。Safari で、このページを開いたまま進めてください。</p>
 
   <ol class="steps">
     <li>
@@ -207,6 +226,21 @@
 
   <p class="note">ホーム画面から開きたいときは、Safariの共有メニューで「ホーム画面に追加」するときに<b>「Webアプリとして開く」をオフ</b>にしてください。オンのままだと動かないことがあります。</p>
 
+  <h2 id="pc">パソコン（Chrome・Edge）で使う</h2>
+  <p class="need">Chrome と Edge の拡張機能ストアでの公開を準備しています。公開されたら、ここにボタンを置きます。</p>
+  <details class="early">
+    <summary>今すぐ試したい方へ（少し手間がかかります）</summary>
+    <ol class="mini">
+      <li><a href="toge-nuki-chrome.zip">拡張機能のファイル（zip）をダウンロード</a>して、展開（解凍）します。</li>
+      <li>Chrome なら <code>chrome://extensions</code>、Edge なら <code>edge://extensions</code> をアドレスバーに入力して開きます。</li>
+      <li>「デベロッパー モード」（開発者モード）をオンにします。</li>
+      <li>「パッケージ化されていない拡張機能を読み込む」を押して、展開したフォルダを選びます。</li>
+      <li>x.com を開くと、左下に「トゲ」ボタンと案内が出ます。あとは iPhone と同じく、案内に沿ってAPIキーを設定してください。ツールバーの拡張機能ボタンからも設定を開けます。</li>
+    </ol>
+    <p class="small">この方法で入れた場合は自動で更新されません。新しい版が出たら、zip をダウンロードし直して同じフォルダに上書きし、拡張機能の画面で再読み込みしてください。</p>
+  </details>
+  <p class="small">Android のブラウザは、今のところ対応していません。</p>
+
   <h2>知っておいてほしいこと</h2>
   <div class="plain">
     <ul>
@@ -221,7 +255,7 @@
 
   <footer>
     <p>試作版のため、Xの画面が変わると動かなくなることがあります。</p>
-    <p><a href="https://github.com/ex3jsbgenermpg-max/toge-nuki">中身（プログラム）を確かめたい方はこちら</a></p>
+    <p><a href="privacy.html">プライバシーポリシー</a> ／ <a href="https://github.com/ex3jsbgenermpg-max/toge-nuki">中身（プログラム）を確かめたい方はこちら</a></p>
   </footer>
 </main>
 </body>

@@ -65,9 +65,16 @@ Userscripts は今のところ自動更新に対応していません。x.com �
 - 一時的に止める：「トゲ」ボタン →「有効にする」のチェックを外して保存
 - 完全にやめる：Userscripts アプリからスクリプトを削除し、AI Studio でAPIキーを削除
 
-## PCで使う場合（未確認）
+## パソコン（Chrome / Edge）で使う場合
 
-PCの Chrome / Edge / Firefox でも、拡張機能の Tampermonkey や Violentmonkey に上のリンクを読み込ませれば動くはずですが、まだ確認していません。
+Chrome と Edge の拡張機能ストアでの公開を準備しています。それまでの間は、[案内ページ](https://ex3jsbgenermpg-max.github.io/toge-nuki/#pc)の「今すぐ試したい方へ」から、zip を使って開発者モードで読み込めます。
+
+## 開発者向けメモ
+
+- `toge-nuki-x.user.js` が唯一の元のコードです。Chrome / Edge 版は、ここから自動で組み立てます。
+- 組み立て：`node tools/build-extension.js` → `extension/`（ストア提出用のフォルダ）と `docs/toge-nuki-chrome.zip` を作り直します。
+- 拡張機能版だけの部分は `extension-src/`（GM API の置き換え、通信を Gemini API だけに限定する裏方、アイコン）にあります。
+- プライバシーポリシー：`docs/privacy.html`（公開URL：https://ex3jsbgenermpg-max.github.io/toge-nuki/privacy.html）
 
 ## 注意
 

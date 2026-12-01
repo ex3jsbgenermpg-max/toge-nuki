@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- 緑の角丸の地に、白いふきだし。右上に抜き取られたトゲ。 -->
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="#2f7a58"/>
+  <path d="M30 38 h56 a12 12 0 0 1 12 12 v28 a12 12 0 0 1 -12 12 h-30 l-16 14 v-14 h-10 a12 12 0 0 1 -12 -12 v-28 a12 12 0 0 1 12 -12 z" fill="#ffffff"/>
+  <path d="M96 14 l14 6 l-13 10 z" fill="#ffffff" opacity="0.9"/>
+  <rect x="38" y="54" width="40" height="7" rx="3.5" fill="#2f7a58"/>
+  <rect x="38" y="68" width="26" height="7" rx="3.5" fill="#2f7a58"/>
+</svg>
