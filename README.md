@@ -46,6 +46,14 @@ X（旧Twitter）のタイムラインで、**根拠のない「他者への攻�
 
 APIキーはパスワードと同じです。人に見せたり、SNSやチャットに貼ったりしないでください。漏れたかもしれないときは、AI Studioでそのキーを削除して作り直せば大丈夫です。
 
+## 安全について
+
+- 動くのは X（x.com・twitter.com）のページの中だけです。
+- 読み取るのは、画面に出た投稿の本文（`[data-testid="tweetText"]`）だけです。パスワード、DM、ログイン情報には触れません。
+- 通信先は Google の Gemini API（`generativelanguage.googleapis.com`）だけです。Chrome・Edge 版は、裏方（`extension-src/background.js`）がそれ以外の宛先への通信を断ります。Xのログイン情報（Cookie）も送りません。
+- 拡張機能が求める権限は、保存（`storage`）と、Gemini API への通信だけです。
+- Xのパスワードやログインを求めることはありません。求められたら偽物です。公式の入手先は https://ex3jsbgenermpg-max.github.io/toge-nuki/ だけです。
+
 ## 送られるデータについて
 
 - 画面に表示された投稿の本文は、判定のために **GoogleのGemini API** へ送られます。

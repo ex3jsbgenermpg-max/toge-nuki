@@ -155,6 +155,7 @@
     margin: 6px 0 0;
   }
   .plain p { margin: 0 0 10px; font-size: 15px; }
+  .plain a { color: var(--accent); }
   .plain ul { margin: 0 0 10px; padding-left: 20px; font-size: 15px; }
   .jump { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 6px; }
   .jump a {
@@ -196,6 +197,7 @@
   <nav class="jump">
     <a href="#ios">iPhone・iPad で使う</a>
     <a href="#pc">パソコン（Chrome・Edge）で使う</a>
+    <a href="#safety">安全について</a>
   </nav>
 
   <h2 id="ios">iPhone・iPad（Safari）で使う</h2>
@@ -240,6 +242,21 @@
     <p class="small">この方法で入れた場合は自動で更新されません。新しい版が出たら、zip をダウンロードし直して同じフォルダに上書きし、拡張機能の画面で再読み込みしてください。</p>
   </details>
   <p class="small">Android のブラウザは、今のところ対応していません。</p>
+
+  <h2 id="safety">安全について</h2>
+  <div class="plain">
+    <p>ブラウザに入れるものなので、不安に思うのは当然です。このツールにできること・できないことを、正直に書いておきます。</p>
+    <ul>
+      <li>動くのは X（x.com・twitter.com）のページの中だけです。</li>
+      <li>読み取るのは、画面に出た投稿の本文だけです。パスワード、DM、ログイン情報には触れません。</li>
+      <li>通信する先は Google の Gemini API だけです。Chrome・Edge 版は、それ以外の宛先への通信を断るように作ってあります。</li>
+      <li>作者のサーバーはありません。あなたの情報が作者に届くことはありません。</li>
+      <li><b>Xのパスワードやログインを求めることは絶対にありません。</b>求められたら、それは偽物です。</li>
+      <li>入手先はこのページ（ex3jsbgenermpg-max.github.io/toge-nuki）だけです。ほかの場所で配られているものは使わないでください。</li>
+      <li>プログラムはすべて<a href="https://github.com/ex3jsbgenermpg-max/toge-nuki">公開</a>しています。読むのが難しければ、AIに「このコードに危ない処理がないか確かめて」と読ませるのも一つの方法です。</li>
+    </ul>
+    <p class="small">Chrome・Edge で入れるときに「x.com などのサイト上のデータの読み取りと変更」といった確認が出ます。投稿を読んで畳むために必要な許可で、対象は X のページと Gemini API だけです。</p>
+  </div>
 
   <h2>知っておいてほしいこと</h2>
   <div class="plain">
